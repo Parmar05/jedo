@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Time Between Us – Fun Age Gap Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://via.placeholder.com/32/6dd3ff/021?text=TBU" type="image/png">
+<style>
+:root{
+  --bg1:#0f172a; --bg2:#0b3a7a;
+  --accent1:#6dd3ff; --accent2:#7b61ff;
+  --glass: rgba(255,255,255,0.06);
+  --muted:#cbd5e1;
+}
+html,body{height:100%; margin:0; padding:0; overflow-x:hidden;}
+body{
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  display:flex; justify-content:center; align-items:flex-start;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  background-size:400% 400%; animation:gradientBG 15s linear infinite;
+  color:#e6eef8; padding:28px 16px;
+}
+@keyframes gradientBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.wrap{
+  width:100%; max-width:920px;
+  background: rgba(255,255,255,0.03);
+  border-radius:16px; padding:22px; box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  border:1px solid rgba(255,255,255,0.06);
+}
+header{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#021;font-size:28px}
+h1{margin:0;font-size:26px}
+p.lead{margin:4px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.card{
+  background:var(--glass); padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+  position:relative; overflow:hidden;
+}
+label{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+input[type="text"], input[type="date"], select{
+  width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.06);
+  background:transparent; color:inherit; font-size:15px; outline:none; box-sizing:border-box;
+}
+input::placeholder{color:rgba(226,238,248,0.45)}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{cursor:pointer;border:0;padding:10px 14px;border-radius:12px;font-weight:700;transition:transform .15s}
+button:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#021}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+.result{margin-top:0;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03); min-height:64px; word-wrap:break-word; overflow-wrap:break-word; white-space:normal}
+.big{font-size:18px;font-weight:700;margin:8px 0}
+.muted{color:var(--muted);font-size:13px;margin:6px 0}
+.fun-meter{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.06);font-size:13px}
+.share-btns{display:flex;gap:10px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+.download{background:linear-gradient(45deg,var(--accent1),var(--accent2));color:#021;padding:10px 16px;border-radius:999px;border:0;font-weight:700}
+canvas.confetti{position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; pointer-events:none; display:block}
+@media (max-width:760px){
+  body{padding:18px}
+  .grid{grid-template-columns:1fr; gap:12px}
+  header{gap:10px}
+  .logo{width:56px;height:56px;font-size:22px}
+  h1{font-size:20px}
+  .wrap{padding:14px}
+  .result{min-height:80px}
+  .actions{justify-content:flex-start}
+}
+
+/* About Us Styles */
+.about-section {
+  background: linear-gradient(135deg, #1e1e2f, #2b2b40, #121220);
+  color: #fff;
+  padding: 60px 20px;
+  text-align: center;
+  overflow: hidden;
+  border-top: 2px solid rgba(255,255,255,0.05);
+  margin-top: 40px;
+}
+.about-container { max-width: 800px; margin: 0 auto; animation: fadeInUp 1.2s ease; }
+.about-title {
+  font-size: 2.2rem;
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+.about-text { font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: rgba(255,255,255,0.85);}
+.about-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 30px 0;}
+.point-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 15px 25px;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.point-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.15);}
+.signature { font-size: 1.2rem; margin-top: 30px; font-style: italic; color: #ffd369;}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px){ .about-title { font-size: 1.8rem; } .about-text { font-size: 1rem; } .point-card { width: 90%; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <!-- Header -->
+  <header>
+    <div class="logo">TBU</div>
+    <div>
+      <h1>Time Between Us</h1>
+      <p class="lead">Compute exact age differences with fun results</p>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <div class="grid">
+    <!-- Inputs Card -->
+    <div class="card" id="inputCard">
+      <label for="nameA">Name (Person A)</label>
+      <input id="nameA" type="text" placeholder="e.g. Alice">
+      <label for="dobA" style="margin-top:8px">Birthday (Person A)</label>
+      <input id="dobA" type="date">
+      <label for="nameB" style="margin-top:8px">Name (Person B)</label>
+      <input id="nameB" type="text" placeholder="e.g. Bob">
+      <label for="dobB" style="margin-top:8px">Birthday (Person B)</label>
+      <input id="dobB" type="date">
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <label style="margin:0;font-size:13px;color:var(--muted)">Mode</label>
+        <select id="mode">
+          <option value="gap">Age gap</option>
+          <option value="today">Show ages today</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="calcBtn">Calculate</button>
+        <button class="btn-ghost" id="swapBtn">Swap</button>
+        <button class="btn-ghost" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- Result Card -->
+    <div class="card" id="resultCard">
+      <div id="resultArea" class="result">
+        <div class="muted">Result will appear here after you click Calculate.</div>
+      </div>
+      <div class="fun-meter" id="funMeter" aria-hidden="true"></div>
+      <div class="share-btns">
+        <button class="download" id="downloadBtn">Download Result</button>
+      </div>
+      <canvas class="confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <!-- About Us Section -->
+  <section id="about-us" class="about-section">
+    <div class="about-container">
+      <h2 class="about-title">🌟 About Us</h2>
+      <p class="about-text">
+        Welcome to <strong>Time Between Us</strong> — a fun little corner of the internet where time turns into curiosity and connection! ⏳💫
+      </p>
+      <p class="about-text">
+        We created this tool to make something <strong>simple yet meaningful</strong> — a way to explore how time connects people. Whether you’re comparing birthdays with your best friend, your favorite celebrity, or just exploring for fun, Time Between Us makes it <strong>interactive, colorful, and joyful</strong>.
+      </p>
+      <div class="about-points">
+        <div class="point-card">🧠 Every number tells a story</div>
+        <div class="point-card">❤️ Time connects us all</div>
+        <div class="point-card">🎮 Learning should feel like play</div>
+      </div>
+      <p class="about-text">
+        We’re growing, experimenting, and adding more cool tools soon — because <strong>time should always make you smile!</strong> 😊
+      </p>
+      <p class="signature">✨ Keep exploring. Keep connecting. Keep smiling. ✨</p>
+    </div>
+  </section>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+/* Utilities */
+function computeYMD(a,b){
+  const dateA = new Date(Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()));
+  const dateB = new Date(Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()));
+  let A = dateA, B = dateB;
+  if(A>B){ const t=A; A=B; B=t; }
+  let y = B.getUTCFullYear() - A.getUTCFullYear();
+  let m = B.getUTCMonth() - A.getUTCMonth();
+  let d = B.getUTCDate() - A.getUTCDate();
+  if(d<0){ const prev = new Date(Date.UTC(B.getUTCFullYear(), B.getUTCMonth(), 0)); d += prev.getUTCDate(); m -= 1; }
+  if(m<0){ m += 12; y -= 1; }
+  const msPerDay = 24*60*60*1000;
+  const totalDays = Math.floor((B - A) / msPerDay);
+  return { years: y, months: m, days: d, totalDays };
+}
+function formatYMD(o){ const parts=[]; if(o.years) parts.push(o.years+' yrs'); if(o.months) parts.push(o.months+' m'); if(o.days || parts.length===0) parts.push(o.days+' d'); return parts.join(', '); }
+function safeName(n, fallback){ return n && n.trim() ? n.trim() : fallback; }
+
+/* DOM */
+const nameA = document.getElementById('nameA');
+const dobA  = document.getElementById('dobA');
+const nameB = document.getElementById('nameB');
+const dobB  = document.getElementById('dobB');
+const mode  = document.getElementById('mode');
+const calcBtn = document.getElementById('calcBtn');
+const swapBtn = document.getElementById('swapBtn');
+const clearBtn = document.getElementById('clearBtn');
+const resultArea = document.getElementById('resultArea');
+const funMeter = document.getElementById('funMeter');
+const downloadBtn = document.getElementById('downloadBtn');
+const confettiCanvas = document.getElementById('confettiCanvas');
+const confettiCtx = confettiCanvas.getContext ? confettiCanvas.getContext('2d') : null;
+let confettiParticles = [];
+let confettiRunning = false;
+
+/* Responsive canvas sizing */
+function resizeCanvas(){
+  const card = document.getElementById('resultCard');
+  confettiCanvas.width = Math.max(300, Math.floor(card.clientWidth));
+  confettiCanvas.height = Math.max(150, Math.floor(card.clientHeight));
+}
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', ()=> setTimeout(resizeCanvas, 200));
+resizeCanvas();
+
+/* UI helpers */
+function showMessage(html){ resultArea.innerHTML = html; }
+function clearVisuals(){ funMeter.innerHTML = ''; confettiParticles = []; if(confettiCtx) confettiCtx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height); }
+
+/* Main calculate logic */
+function calculate(){
+  const nA = safeName(nameA.value, 'Person A');
+  const nB = safeName(nameB.value, 'Person B');
+  const dA = dobA.value ? new Date(dobA.value) : null;
+  const dB = dobB.value ? new Date(dobB.value) : null;
+  clearVisuals();
+
+  if(mode.value === 'gap'){
+    if(!dA || !dB){ showMessage('<div class="muted">Please enter both birthdays.</div>'); return; }
+    const diff = computeYMD(dA, dB);
+    let older, younger;
+    if(dA < dB){ older = nA; younger = nB; } else if(dB < dA){ older = nB; younger = nA; } else older = null;
+
+    if(older){
+      let funMsg = '';
+      if(diff.years === 0) funMsg = 'Twins! 🎉';
+      else if(diff.years <= 5) funMsg = 'Mini Mentor 😉';
+      else if(diff.years <= 15) funMsg = 'Perfect Gap 🌟';
+      else funMsg = 'Wise Elder 👑';
+
+      let html = `<div class="muted">${older} is older than ${younger} by:</div>
+                  <div class="big">${formatYMD(diff)}</div>
+                  <div class="muted">${diff.totalDays.toLocaleString()} days total</div>
+                  <div class="big" style="margin-top:6px">${funMsg}</div>`;
+      showMessage(html);
+
+      const percent = Math.min(100, Math.round(diff.totalDays/365*3));
+      for(let i=0;i<5;i++){
+        const color = (percent >= i*20) ? '#26de81' : '#666';
+        const pill = document.createElement('div');
+        pill.className = 'pill'; pill.style.background=color; pill.textContent='⭐';
+        funMeter.appendChild(pill);
+      }
+    } else { showMessage('<div class="big">Same birthday! 🎉</div>'); startConfetti(); }
+
+  } else {
+    const today = new Date();
+    if(!dA && !dB){ showMessage('<div class="muted">Please enter at least one birthday.</div>'); return; }
+    let html = '';
+    if(dA){ const aAge=computeYMD(dA,today); html += `<div class="muted">${nA}:</div><div class="big">${formatYMD(aAge)}</div><div class="muted">${aAge.totalDays.toLocaleString()} days old</div>`; }
+    if(dB){ const bAge=computeYMD(dB,today); if(html) html+='<hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:8px 0" />'; html+=`<div class="muted">${nB}:</div><div class="big">${formatYMD(bAge)}</div><div class="muted">${bAge.totalDays.toLocaleString()} days old</div>`; }
+    showMessage(html);
+  }
+}
+
+/* Swap / Clear */
+swapBtn.addEventListener('click', ()=>{
+  const ta=nameA.value,tb=nameB.value,da=dobA.value,db=dobB.value;
+  nameA.value=tb; nameB.value=ta; dobA.value=db; dobB.value=da;
+});
+clearBtn.addEventListener('click', ()=>{
+  nameA.value=''; nameB.value=''; dobA.value=''; dobB.value='';
+  showMessage('<div class="muted">Result will appear here after you click Calculate.</div>');
+  clearVisuals();
+});
+
+/* Calculate btn */
+calcBtn.addEventListener('click', ()=>{
+  calculate();
+  startConfetti();
+});
+
+/* Download Result */
+downloadBtn.addEventListener('click', ()=>{
+  html2canvas(resultArea).then(canvas=>{
+    const link=document.createElement('a');
+    link.download='TimeBetweenUsResult.png';
+    link.href=canvas.toDataURL();
+    link.click();
+  });
+});
+
+/* Confetti animation */
+function startConfetti(){
+  if(!confettiCtx || confettiRunning) return;
+  confettiRunning=true;
+  confettiParticles=[];
+  for(let i=0;i<150;i++){
+    confettiParticles.push({
+      x: Math.random()*confettiCanvas.width,
+      y: Math.random()*confettiCanvas.height-50,
+      r:Math.random()*6+2,
+      dx:(Math.random()-0.5)*4,
+      dy:Math.random()*3+2,
+      color:`hsl(${Math.random()*360},80%,60%)`,
+      tilt:Math.random()*10-10,
+      tiltAngleIncrement:Math.random()*0.07+0.05
+    });
+  }
+  requestAnimationFrame(updateConfetti);
+}
+function updateConfetti(){
+  if(!confettiCtx) return;
+  confettiCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+  confettiParticles.forEach(p=>{
+    p.tilt+=p.tiltAngleIncrement;
+    p.x+=p.dx; p.y+=p.dy;
+    if(p.y>confettiCanvas.height){p.y=-10; p.x=Math.random()*confettiCanvas.width;}
+    confettiCtx.beginPath();
+    confettiCtx.lineWidth=p.r/2;
+    confettiCtx.strokeStyle=p.color;
+    confettiCtx.moveTo(p.x+p.tilt+p.r/4,p.y);
+    confettiCtx.lineTo(p.x+p.tilt,p.y+p.r);
+    confettiCtx.stroke();
+  });
+  requestAnimationFrame(updateConfetti);
+}
+</script>
+</body>
+</html>
